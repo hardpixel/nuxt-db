@@ -32,6 +32,8 @@ or add top level options
 }
 ```
 
+The `dir` option is resolved relative to `srcDir` on Nuxt 3 and to `rootDir` on Nuxt 4 (or with `future.compatibilityVersion: 4`), alongside `public/` and `server/`.
+
 ## Development
 
 1. Clone this repository

@@ -10,7 +10,7 @@ export default defineNuxtModule({
     name: 'nuxt-db',
     configKey: 'database',
     compatibility: {
-      nuxt: '^3.17.0'
+      nuxt: '>=3.17.0'
     }
   },
   defaults: {
@@ -32,8 +32,9 @@ export default defineNuxtModule({
       config.optimizeDeps.include.push('fuzzysort')
     })
 
+    const compVer  = nuxt.options.future.compatibilityVersion
     const isDev    = nuxt.options.dev
-    const srcDir   = nuxt.options.srcDir
+    const srcDir   = compVer >= 4 ? nuxt.options.rootDir : nuxt.options.srcDir
     const baseURL  = nuxt.options.app.baseURL
 
     const dbFolder = join('.', '_database')
